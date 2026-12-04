@@ -469,7 +469,7 @@ input:focus, select:focus {
         <div class="form-card-title">📱 WhatsApp de Confirmação</div>
         <div class="form-group">
           <label>Número com DDD (Apenas números)</label>
-          <input type="tel" id="c_whatsapp" placeholder="Ex: 21981461040" required>
+          <input type="tel" id="c_whatsapp" placeholder="Ex: 21986147221" value="21986147221" required>
         </div>
       </div>
 
@@ -638,6 +638,14 @@ if (!ehModoConvite) {
   document.getElementById('tela-convite').style.display = 'flex';
 }
 
+function formatarWhatsApp(numero) {
+  let limpo = (numero || '').replace(/\D/g, '');
+  if (limpo.length === 10 || limpo.length === 11) {
+    limpo = '55' + limpo;
+  }
+  return limpo || '5521986147221';
+}
+
 // ==========================================
 // 🛠️ LÓGICA DO CRIADOR (UPLOAD E GERAÇÃO)
 // ==========================================
@@ -692,7 +700,7 @@ async function processarEGerarLink(e) {
   const hora = document.getElementById('c_hora').value.trim();
   const local = document.getElementById('c_local').value.trim();
   const endereco = document.getElementById('c_endereco').value.trim();
-  const whatsapp = document.getElementById('c_whatsapp').value.trim();
+  const whatsapp = formatarWhatsApp(document.getElementById('c_whatsapp').value);
   const pix = document.getElementById('c_pix').value.trim();
   const pix_nome = document.getElementById('c_pix_nome').value.trim();
   const pix_banco = document.getElementById('c_pix_banco').value.trim();
@@ -775,7 +783,7 @@ if (ehModoConvite) {
     hora: urlParams.get('h') || "17:00 horas",
     local: urlParams.get('l') || "Salão Real",
     maps: urlParams.get('m') || "https://maps.google.com",
-    whatsapp: urlParams.get('w') || "5521986147221",
+    whatsapp: formatarWhatsApp(urlParams.get('w') || "5521986147221"),
     pix: urlParams.get('p') || "CHAVE-PIX",
     pix_nome: urlParams.get('pn') || "Favorecido",
     pix_banco: urlParams.get('pb') || "Banco",
@@ -1023,7 +1031,6 @@ if (ehModoConvite) {
           mostrarSlide(slideAtual);
           smokeTimeout = setTimeout(() => { photoSmoke.classList.remove('ativo'); }, 350);
         } else {
-          // TERMINOU AS FOTOS: VAI DIRETO PARA O CONVITE COM FUMAÇA! (SEM VÍDEO DA MAITÊ)
           irParaFinal();
         }
       }, 550);
@@ -1062,7 +1069,7 @@ if (ehModoConvite) {
 
       convitePage.classList.add('show');
       btnLayerPrincipal.classList.add('show');
-      overlayDinamica.style.display = 'flex'; // Exibe os dados do cliente!
+      overlayDinamica.style.display = 'flex';
       ativarBorboletas(true);
 
       setTimeout(() => { smokeOverlay.classList.remove('animar'); }, 450);
